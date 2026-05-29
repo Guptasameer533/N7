@@ -1,0 +1,78 @@
+/*
+ * N7 Design Tokens — single source of truth
+ * All colours, typography, spacing, radii, shadows defined here.
+ * Components reference these via var(--token-name).
+ */
+
+:root {
+  /* ── Colour palette ──────────────────────────────── */
+  --n7-dark:        #000D12;
+  --n7-card:        #01141B;
+  --n7-card-2:      #0A1820;
+  --n7-light:       #E9F4F9;
+  --n7-blue:        #00B4FD;
+  --n7-navy:        #003ACE;
+  --n7-muted:       #586E84;
+  --n7-green:       #22C55E;
+  --n7-red:         #EF4444;
+  --n7-amber:       #F59E0B;
+  --n7-insight:     #2490BB;
+
+  /* ── Brand gradients ─────────────────────────────── */
+  --n7-gradient:          linear-gradient(106.53deg, #00B4FD -5.68%, #003ACE 86.98%);
+  --n7-gradient-diagonal: linear-gradient(135deg, #00B4FD 0%, #003ACE 100%);
+  --n7-gradient-hero:     linear-gradient(103.43deg, #00B4FD -1.02%, #003ACE 83.53%);
+  --n7-gradient-cta-bg:   linear-gradient(99.21deg, #031E2A -12.22%, #000D12 59.26%);
+  --n7-gradient-footer:   linear-gradient(160deg, #00B4FD 0%, #003ACE 100%);
+
+  /* ── Transparency aliases ────────────────────────── */
+  --n7-blue-glow-sm:  rgba(0, 180, 253, 0.08);
+  --n7-blue-glow:     rgba(0, 180, 253, 0.12);
+  --n7-blue-glow-lg:  rgba(0, 180, 253, 0.18);
+  --n7-border-subtle: rgba(233, 244, 249, 0.06);
+  --n7-border-blue:   rgba(0, 180, 253, 0.15);
+  --n7-border-blue-hover: rgba(0, 180, 253, 0.25);
+  --n7-glass-bg:      rgba(1, 20, 27, 0.75);
+  --n7-white-5:       rgba(255, 255, 255, 0.05);
+  --n7-white-8:       rgba(255, 255, 255, 0.08);
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-heading: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  --font-mono:    var(--font-chivo-mono), 'Chivo Mono', 'Courier New', monospace;
+
+  --text-eyebrow:   10px;
+  --text-body-sm:   13px;
+  --text-body:      15px;
+  --text-body-lg:   16px;
+
+  --tracking-eyebrow: 0.15em;
+  --tracking-mono:    0.1em;
+  --tracking-wide:    0.12em;
+
+  /* ── Spacing ─────────────────────────────────────── */
+  --section-py:  clamp(60px, 8vw, 120px);
+  --section-px:  clamp(20px, 5vw, 80px);
+  --container:   1440px;
+
+  /* ── Border radii ────────────────────────────────── */
+  --radius-xs:   6px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   20px;
+  --radius-2xl:  24px;
+  --radius-3xl:  27px;
+  --radius-pill: 100px;
+  --radius-phone: 36px;
+
+  /* ── Shadows ─────────────────────────────────────── */
+  --shadow-card:   0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-card-lg: 0 32px 80px rgba(0, 0, 0, 0.6);
+  --shadow-glass:  0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+
+  /* ── Transitions ─────────────────────────────────── */
+  --transition-fast:   0.2s ease;
+  --transition-base:   0.3s ease;
+  --transition-enter:  0.7s ease;
+  --transition-enter-slow: 0.8s ease;
+}

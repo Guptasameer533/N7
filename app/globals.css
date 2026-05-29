@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Register N7 design tokens as Tailwind v4 theme utilities.
+ * This generates classes like: bg-n7-dark, text-n7-blue, rounded-card, etc.
+ */
+@theme {
+  --color-n7-dark:    #000D12;
+  --color-n7-card:    #01141B;
+  --color-n7-light:   #E9F4F9;
+  --color-n7-blue:    #00B4FD;
+  --color-n7-navy:    #003ACE;
+  --color-n7-muted:   #586E84;
+  --color-n7-green:   #22C55E;
+  --color-n7-red:     #EF4444;
+  --color-n7-amber:   #F59E0B;
+
+  --font-heading: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  --font-mono:    var(--font-chivo-mono), 'Chivo Mono', 'Courier New', monospace;
+
+  --border-radius-card:    18px;
+  --border-radius-card-sm: 12px;
+  --border-radius-pill:    100px;
+  --border-radius-phone:   36px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base reset ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000D12;
+  color: #E9F4F9;
+  font-family: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ── Global animations (used via className in components) ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes floatDown {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(10px); }
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 22s linear infinite;
+  width: max-content;
+}
+
+.float-up   { animation: floatUp  4s ease-in-out infinite; }
+.float-down { animation: floatDown 5s ease-in-out infinite; }

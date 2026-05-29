@@ -1,0 +1,169 @@
+/*
+ * Shared layout & typography patterns reused across section components.
+ * Import and compose from section-specific modules.
+ */
+
+/* ── Section shell ──────────────────────────────────── */
+.section {
+  padding: var(--section-py) var(--section-px);
+  background: var(--n7-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionLight {
+  composes: section;
+  background: var(--n7-light);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* ── Separator ──────────────────────────────────────── */
+.separator {
+  position: absolute;
+  top: 0;
+  left: var(--section-px);
+  right: var(--section-px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,180,253,0.2), transparent);
+}
+
+/* ── Typography ─────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--n7-blue);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.eyebrowDark {
+  composes: eyebrow;
+  color: var(--n7-navy);
+  opacity: 0.8;
+}
+
+.eyebrowMuted {
+  composes: eyebrow;
+  color: var(--n7-light);
+  opacity: 0.4;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 53px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--n7-light);
+  margin: 0;
+}
+
+.headingDark {
+  composes: heading;
+  color: var(--n7-dark);
+}
+
+.headingMd {
+  composes: heading;
+  font-size: clamp(24px, 3.5vw, 45px);
+}
+
+.headingSm {
+  composes: heading;
+  font-size: clamp(22px, 2.5vw, 35px);
+}
+
+.body {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--n7-light);
+  opacity: 0.65;
+  margin: 0;
+}
+
+.bodyDark {
+  composes: body;
+  color: var(--n7-dark);
+}
+
+/* ── Cards ──────────────────────────────────────────── */
+.card {
+  background: var(--n7-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--n7-border-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--n7-border-blue-hover);
+}
+
+.glassCard {
+  background: var(--n7-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--n7-border-blue);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ── Learn more link ────────────────────────────────── */
+.learnMore {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  color: var(--n7-blue);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ── Tag / pill ─────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--n7-blue-glow-sm);
+  border: 1px solid var(--n7-border-blue);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--n7-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Avatar ─────────────────────────────────────────── */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--n7-gradient-diagonal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--n7-light);
+  flex-shrink: 0;
+}
+
+/* ── Gradient text ──────────────────────────────────── */
+.gradientText {
+  background: var(--n7-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

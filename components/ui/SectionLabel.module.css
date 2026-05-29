@@ -1,0 +1,20 @@
+.label,
+.labelDark {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: var(--n7-light);
+  opacity: 0.6;
+}
+
+.labelDark {
+  color: var(--n7-dark);
+  opacity: 0.5;
+}

@@ -1,0 +1,310 @@
+.section {
+  background: var(--n7-dark);
+  padding: clamp(40px, 5vw, 72px) var(--section-px);
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 60px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.header[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(28px, 3.5vw, 50px);
+  letter-spacing: -0.02em;
+  color: var(--n7-light);
+  margin: 0;
+}
+
+/* Carousel */
+.carousel {
+  display: grid;
+  grid-template-columns: clamp(60px, 10vw, 140px) 1fr clamp(50px, 7vw, 100px);
+  align-items: stretch;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s;
+}
+
+.carousel[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.ghostCard {
+  background: var(--n7-card);
+  border: 1px solid rgba(233,244,249,0.06);
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: 0.6;
+  position: relative;
+  transform: scaleY(0.88);
+  transform-origin: center;
+  margin-right: -16px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ghostCard:hover {
+  opacity: 0.85;
+}
+
+.caseImgEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.caseImgSm {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.activeCard {
+  background: var(--n7-card);
+  border: 1px solid rgba(233,244,249,0.1);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.caseImg {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(200px, 22vw, 320px);
+  overflow: hidden;
+  padding: 16px;
+}
+
+.activeBody {
+  padding: clamp(24px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.cardTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--n7-blue);
+  display: block;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--n7-light);
+  margin: 0;
+}
+
+.companyRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.companyLogo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.companyName {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--n7-light);
+  opacity: 0.75;
+}
+
+.readMoreBtn {
+  background: none;
+  border: 1.5px solid rgba(233,244,249,0.2);
+  border-radius: 8px;
+  padding: 12px 20px;
+  color: var(--n7-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.readMoreBtn:hover {
+  border-color: rgba(233,244,249,0.4);
+}
+
+.ghostCardRight {
+  background: var(--n7-card);
+  border: 1px solid rgba(233,244,249,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  opacity: 0.5;
+  transform: scaleY(0.88);
+  transform-origin: center;
+  margin-left: -16px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ghostRightOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, rgba(0,13,18,0.75));
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  gap: 16px;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.7s ease 0.2s;
+}
+
+.controls[data-visible="true"] {
+  opacity: 1;
+}
+
+.navAndDots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navBtn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--n7-blue);
+  background: none;
+  color: var(--n7-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.navBtn:hover {
+  background: rgba(0, 180, 253, 0.08);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(0, 180, 253, 0.45);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.dotActive {
+  width: 32px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--n7-blue);
+  border-color: var(--n7-blue);
+}
+
+.viewAll {
+  position: absolute;
+  right: 100px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--n7-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0,180,253,0.35);
+  cursor: pointer;
+}
+
+.viewAll:hover {
+  text-decoration-color: var(--n7-blue);
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    grid-template-columns: 1fr;
+  }
+  .ghostCard,
+  .ghostCardRight { display: none; }
+  .activeCard {
+    border: 1px solid rgba(233,244,249,0.1);
+    border-radius: 12px;
+    grid-template-columns: 1fr;
+  }
+  .caseImg {
+    min-height: 220px;
+    height: 220px;
+    width: 100%;
+  }
+  .activeBody {
+    padding: 20px;
+  }
+  .viewAll {
+    position: static;
+    margin-top: 12px;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseImg {
+    min-height: 180px;
+    height: 180px;
+  }
+}
